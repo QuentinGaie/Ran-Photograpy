@@ -15,49 +15,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
 
+<!-- Traductions : le français se modifie ici, l'anglais et le chinois dans js/i18n.js (même clé data-i18n) -->
 <header class="site-header">
   <a class="logo" href="#accueil">Ran</a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" aria-label="Navigation principale">
+  <nav id="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
     <ul>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+      <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
   </nav>
+  <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.group">
+    <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+  </div>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
 </header>
 
 <main>
   <section class="hero" id="accueil">
     <div class="hero-inner">
-      <h1>For the Cool Kids</h1>
+      <h1>Cool Kids</h1>
       <div class="rule"></div>
-      <p>Mode, portrait et style</p>
+      <p data-i18n="hero.tagline">Mode, portrait et style</p>
     </div>
   </section>
 
   <section class="about" id="apropos">
-    <h2 class="visually-hidden">À propos</h2>
-    <p class="bio">Je suis Ran, photographe basée à Paris. Je travaille le portrait, la publicité de marque et le marketing, avec un goût pour la mode, le voyage et les histoires personnelles. Bienvenue dans mon Monde.</p>
+    <h2 class="visually-hidden" data-i18n="about.title">À propos</h2>
+    <p class="bio" data-i18n="about.bio">Je suis Ran, photographe basé à Paris. Je travaille le portrait, la publicité de marque et le marketing, avec un goût pour la mode, le voyage et les histoires personnelles. Bienvenue dans mon portfolio.</p>
     <dl class="infos">
-      <dt>Basée à</dt><dd>Paris, France</dd>
+      <dt data-i18n="info.based">Basé à</dt><dd data-i18n="info.place">Paris, France</dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/ran.w.photo/">@ran.w.photo</a></dd>
       <!-- À compléter : votre adresse e-mail et votre profil LinkedIn -->
-      <dt>E-mail</dt><dd><a href="mailto:contact@exemple.fr">mygirl@example.fr</a></dd>
-      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/">Ran</a></dd>
+      <dt data-i18n="info.email">E-mail</dt><dd><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/" data-i18n="info.profile">Mon profil</a></dd>
     </dl>
   </section>
 
   <section class="statement">
-    <blockquote>Des portraits, des histoires, des visages qu'on a envie de regarder deux fois.</blockquote>
+    <!-- Remplacez par votre propre phrase de démarche -->
+    <blockquote data-i18n="statement">Des portraits, des histoires, des visages qu'on a envie de regarder deux fois.</blockquote>
   </section>
 
   <section class="portfolio" id="portfolio">
-    <h2 class="visually-hidden">Portfolio</h2>
+    <h2 class="visually-hidden" data-i18n="portfolio.title">Portfolio</h2>
     <!-- Pour chaque photo : adaptez src, width, height (taille réelle du fichier) et alt (décrivez la photo) -->
     <ul class="gallery">
       <li><button type="button"><img src="images/pexels-photo-10783258.jpeg" alt="Portrait, photo 1" width="810" height="1080" loading="lazy"></button></li>
@@ -72,20 +80,20 @@
   </section>
 
   <section class="contact" id="contact">
-    <h2>Un projet, un shooting, une collaboration ?</h2>
-    <a class="mail" href="mailto:contact@exemple.fr">mygirl@example.fr</a>
+    <h2 data-i18n="contact.title">Un projet, un shooting, une collaboration ?</h2>
+    <a class="mail" href="mailto:contact@exemple.fr">contact@exemple.fr</a>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>© 2026 Mr Psychology</p>
+  <p>© 2026 Ran Photography</p>
 </footer>
 
-<dialog id="lightbox" aria-label="Visionneuse de photos">
-  <button class="lb-close" type="button" aria-label="Fermer">×</button>
-  <button class="lb-prev" type="button" aria-label="Photo précédente">‹</button>
+<dialog id="lightbox" aria-label="Visionneuse de photos" data-i18n-attr="aria-label:lb.label">
+  <button class="lb-close" type="button" aria-label="Fermer" data-i18n-attr="aria-label:lb.close">×</button>
+  <button class="lb-prev" type="button" aria-label="Photo précédente" data-i18n-attr="aria-label:lb.prev">‹</button>
   <img src="" alt="">
-  <button class="lb-next" type="button" aria-label="Photo suivante">›</button>
+  <button class="lb-next" type="button" aria-label="Photo suivante" data-i18n-attr="aria-label:lb.next">›</button>
 </dialog>
 
 </body>
