@@ -31,6 +31,14 @@ a { color: inherit; }
   color: inherit; font: inherit; font-weight: 700; cursor: pointer;
 }
 
+/* Sélecteur de langue */
+.site-header nav { margin: 0 2rem 0 auto; }
+.lang-switch { display: flex; gap: .9rem; }
+.lang-switch button { padding: .4rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; opacity: .75; cursor: pointer; }
+.lang-switch button:hover { opacity: 1; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; text-decoration: underline 2px; text-underline-offset: 6px; }
+:root:lang(zh) { font-family: "Montserrat", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+
 /* Accueil : le grand titre est l'élément fort de la page */
 .hero {
   min-height: 100svh; display: flex; align-items: flex-end;
@@ -87,8 +95,9 @@ a { color: inherit; }
   .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .menu-toggle { display: block; }
-  .site-header nav { display: none; position: absolute; inset: 100% 0 auto 0; padding: 0 var(--marge) 1.5rem; background: var(--noir); }
+  .menu-toggle { display: block; margin-left: 1rem; }
+  .lang-switch { margin-left: auto; }
+  .site-header nav { display: none; position: absolute; margin: 0; inset: 100% 0 auto 0; padding: 0 var(--marge) 1.5rem; background: var(--noir); }
   .site-header nav.open { display: block; }
   .site-header ul { flex-direction: column; gap: 1rem; }
   #lightbox[open] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 0; }
